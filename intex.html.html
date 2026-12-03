@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCare Hospital System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f2f6fa;
+    color: #203047;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 235px;
+    background: #12314d;
+    color: white;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #30d5bd;
+}
+
+.menu {
+    padding: 13px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #b9cbd9;
+    cursor: pointer;
+}
+
+.menu:hover,
+.menu.active {
+    background: #205071;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    background: white;
+    padding: 22px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5edf4;
+}
+
+header p {
+    color: #8493a5;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.admin {
+    background: #e2f7f2;
+    color: #168b7b;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.content {
+    padding: 28px;
+}
+
+.banner {
+    background: linear-gradient(120deg, #116d87, #19b5a5);
+    color: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.banner h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    color: #d8f5f1;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid #e7edf3;
+}
+
+.card p {
+    color: #8291a3;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin-top: 12px;
+}
+
+.card .icon {
+    font-size: 25px;
+}
+
+.green { color: #159b82; }
+.orange { color: #e89b36; }
+.red { color: #e45b5b; }
+.blue { color: #397bd0; }
+
+.section {
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    border: 1px solid #e7edf3;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.section-title p {
+    color: #8291a3;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    background: #19a99a;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #138b80;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+th {
+    text-align: left;
+    background: #f6f9fc;
+    padding: 14px;
+    color: #8190a4;
+    font-size: 12px;
+}
+
+td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 13px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.waiting {
+    background: #fff0d9;
+    color: #bd8121;
+}
+
+.inprogress {
+    background: #e1f5ff;
+    color: #287ab1;
+}
+
+.done {
+    background: #e0f7ec;
+    color: #15945f;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+}
+
+.department {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.bar {
+    height: 9px;
+    background: #edf1f5;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #19b5a5;
+    border-radius: 10px;
+}
+
+.fill.orange-fill {
+    background: #efa83f;
+}
+
+.fill.red-fill {
+    background: #e66c6c;
+}
+
+.slot {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 14px;
+}
+
+.slot span {
+    color: #159b82;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 7px;
+    }
+
+    .logo {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .logo span {
+        display: none;
+    }
+
+    .menu {
+        font-size: 11px;
+        text-align: center;
+        padding: 12px 3px;
+    }
+
+    header,
+    .content {
+        padding: 18px;
+    }
+
+    .banner h1 {
+        font-size: 21px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="logo">✚ Smart<span>Care</span></div>
+
+    <div class="menu active" onclick="openPage('dashboard',this)">▦ Dashboard</div>
+    <div class="menu" onclick="openPage('queue',this)">♙ Patient Queue</div>
+    <div class="menu" onclick="openPage('appointments',this)">▣ Appointments</div>
+    <div class="menu" onclick="openPage('beds',this)">▤ Bed Availability</div>
+    <div class="menu" onclick="openPage('departments',this)">⚕ Departments</div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+<header>
+    <div>
+        <h2 id="heading">Hospital Dashboard</h2>
+        <p>Smart Hospital Management System</p>
+    </div>
+    <div class="admin">● Admin Panel</div>
+</header>
+
+<div class="content">
+
+<!-- Dashboard -->
+<section class="page active" id="dashboard">
+
+    <div class="banner">
+        <h1>Smart Hospital. Better Patient Care.</h1>
+        <p>Reducing overcrowding through intelligent patient flow and appointment management.</p>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <div class="icon blue">♙</div>
+            <h2 id="totalPatients">248</h2>
+            <p>Patients Today</p>
+        </div>
+
+        <div class="card">
+            <div class="icon orange">◷</div>
+            <h2 id="waitingCount">32</h2>
+            <p>Patients Waiting</p>
+        </div>
+
+        <div class="card">
+            <div class="icon green">▣</div>
+            <h2>18</h2>
+            <p>Available Beds</p>
+        </div>
+
+        <div class="card">
+            <div class="icon red">⚕</div>
+            <h2>12</h2>
+            <p>Doctors Available</p>
+        </div>
+    </div>
+
+    <!-- Queue -->
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Live Patient Queue</h3>
+                <p>Monitor patient flow and reduce waiting time</p>
+            </div>
+            <button onclick="openModal()">+ Add Patient</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TOKEN</th>
+                        <th>PATIENT</th>
+                        <th>DEPARTMENT</th>
+                        <th>WAIT TIME</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="queueTable">
+                    <tr>
+                        <td>#101</td>
+                        <td>Rahul Kumar</td>
+                        <td>Cardiology</td>
+                        <td>10 min</td>
+                        <td><span class="status inprogress">In Consultation</span></td>
+                    </tr>
+                    <tr>
+                        <td>#102</td>
+                        <td>Anjali Sharma</td>
+                        <td>Neurology</td>
+                        <td>25 min</td>
+                        <td><span class="status waiting">Waiting</span></td>
+                    </tr>
+                    <tr>
+                        <td>#103</td>
+                        <td>Amit Mishra</td>
+                        <td>General Medicine</td>
+                        <td>35 min</td>
+                        <td><span class="status waiting">Waiting</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <!-- Crowd monitoring -->
+        <div class="section">
+            <div class="section-title">
+                <div>
+                    <h3>Department Crowd Monitor</h3>
+                    <p>Estimated patient load by department</p>
+                </div>
+            </div>
+
+            <div class="department">
+                <span>General Medicine</span>
+                <strong class="orange">High</strong>
+            </div>
+            <div class="bar">
+                <div class="fill orange-fill" style="width:85%"></div>
+            </div>
+
+            <div class="department">
+                <span>Cardiology</span>
+                <strong class="green">Moderate</strong>
+            </div>
+            <div class="bar">
+                <div class="fill" style="width:60%"></div>
+            </div>
+
+            <div class="department">
+                <span>Neurology</span>
+                <strong class="green">Normal</strong>
+            </div>
+            <div class="bar">
+                <div class="fill" style="width:35%"></div>
+            </div>
+
+            <div class="department">
+                <span>Emergency</span>
+                <strong class="red">Critical</strong>
+            </div>
+            <div class="bar">
+                <div class="fill red-fill" style="width:95%"></div>
+            </div>
+        </div>
+
+        <!-- Appointment slots -->
+        <div class="section">
+            <div class="section-title">
+                <div>
+                    <h3>Available Appointment Slots</h3>
+                    <p>Book a suitable time to avoid crowding</p>
+                </div>
+            </div>
+
+            <div class="slot">
+                <div>09:00 AM - 10:00 AM</div>
+                <span>8 Slots</span>
+            </div>
+
+            <div class="slot">
+                <div>10:00 AM - 11:00 AM</div>
+                <span>5 Slots</span>
+            </div>
+
+            <div class="slot">
+                <div>11:00 AM - 12:00 PM</div>
+                <span>12 Slots</span>
+            </div>
+
+            <div class="slot">
+                <div>12:00 PM - 01:00 PM</div>
+                <span>10 Slots</span>
+            </div>
+
+            <br>
+            <button onclick="openPage('appointments',document.querySelectorAll('.menu')[2])">
+                Book Appointment
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Queue Page -->
+<section class="page" id="queue">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Patient Queue Management</h3>
+                <p>Token-based queue for organized patient flow</p>
+            </div>
+            <button onclick="openModal()">+ Register Patient</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TOKEN</th>
+                        <th>PATIENT</th>
+                        <th>DEPARTMENT</th>
+                        <th>WAIT TIME</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="queueTable2"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Page -->
+<section class="page" id="appointments">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Online Appointment Booking</h3>
+                <p>Schedule visits and distribute patient load</p>
+            </div>
+        </div>
+
+        <div class="slot">
+            <div>Morning Session</div>
+            <span>09 AM - 12 PM</span>
+        </div>
+
+        <div class="slot">
+            <div>Afternoon Session</div>
+            <span>01 PM - 04 PM</span>
+        </div>
+
+        <br>
+        <button onclick="openModal()">Book New Appointment</button>
+    </div>
+</section>
+
+<!-- Beds Page -->
+<section class="page" id="beds">
+    <div class="section">
+        <h3>Hospital Bed Availability</h3>
+        <p style="color:#8291a3;margin-top:8px">
+            Monitor bed occupancy and improve resource utilization.
+        </p>
+
+        <div class="stats" style="margin-top:25px">
+            <div class="card">
+                <h2>120</h2>
+                <p>Total Beds</p>
+            </div>
+            <div class="card">
+                <h2>102</h2>
+                <p>Occupied</p>
+            </div>
+            <div class="card">
+                <h2 class="green">18</h2>
+                <p>Available</p>
+            </div>
+            <div class="card">
+                <h2>85%</h2>
+                <p>Occupancy</p>
+            </div>
+        </div>
+
+        <div class="bar">
+            <div class="fill orange-fill" style="width:85%"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Page -->
+<section class="page" id="departments">
+    <div class="section">
+        <h3>Hospital Departments</h3>
+
+        <div class="slot">
+            <div>General Medicine</div>
+            <span>High Patient Load</span>
+        </div>
+        <div class="slot">
+            <div>Cardiology</div>
+            <span>Moderate Load</span>
+        </div>
+        <div class="slot">
+            <div>Neurology</div>
+            <span>Normal Load</span>
+        </div>
+        <div class="slot">
+            <div>Emergency</div>
+            <span style="color:#e45b5b">Priority Care</span>
+        </div>
+    </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- Add Patient Modal -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h2>Register Patient</h2>
+
+        <input id="patientName" placeholder="Patient Name">
+
+        <select id="department">
+            <option value="">Select Department</option>
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Emergency</option>
+        </select>
+
+        <div class="modal-actions">
+            <button style="background:#dfe8ef;color:#203047"
+                onclick="closeModal()">Cancel</button>
+            <button onclick="addPatient()">Register</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+// Navigation
+function openPage(id, element) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".menu").forEach(menu => {
+        menu.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    const titles = {
+        dashboard: "Hospital Dashboard",
+        queue: "Patient Queue",
+        appointments: "Appointments",
+        beds: "Bed Availability",
+        departments: "Departments"
+    };
+
+    document.getElementById("heading").textContent = titles[id];
+}
+
+// Sample patient data
+let patients = [
+    {
+        token: 101,
+        name: "Rahul Kumar",
+        department: "Cardiology",
+        wait: "10 min",
+        status: "In Consultation"
+    },
+    {
+        token: 102,
+        name: "Anjali Sharma",
+        department: "Neurology",
+        wait: "25 min",
+        status: "Waiting"
+    },
+    {
+        token: 103,
+        name: "Amit Mishra",
+        department: "General Medicine",
+        wait: "35 min",
+        status: "Waiting"
+    }
+];
+
+// Render patient queue
+function renderQueue() {
+    let html = "";
+
+    patients.forEach(patient => {
+        let statusClass =
+            patient.status === "Waiting" ? "waiting" : "inprogress";
+
+        html += `
+        <tr>
+            <td>#${patient.token}</td>
+            <td>${patient.name}</td>
+            <td>${patient.department}</td>
+            <td>${patient.wait}</td>
+            <td>
+                <span class="status ${statusClass}">
+                    ${patient.status}
+                </span>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("queueTable").innerHTML = html;
+    document.getElementById("queueTable2").innerHTML = html;
+
+    document.getElementById("waitingCount").textContent =
+        patients.filter(p => p.status === "Waiting").length + 30;
+
+    document.getElementById("totalPatients").textContent =
+        245 + patients.length;
+}
+
+// Modal controls
+function openModal() {
+    document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+
+// Add patient to queue
+function addPatient() {
+    const name = document.getElementById("patientName").value.trim();
+    const department = document.getElementById("department").value;
+
+    if (!name || !department) {
+        alert("Please enter patient name and department.");
+        return;
+    }
+
+    patients.push({
+        token: 101 + patients.length,
+        name: name,
+        department: department,
+        wait: "40 min",
+        status: "Waiting"
+    });
+
+    renderQueue();
+
+    document.getElementById("patientName").value = "";
+    document.getElementById("department").value = "";
+
+    closeModal();
+
+    alert("Patient added to queue successfully!");
+}
+
+renderQueue();
+
+</script>
+
+</body>
+</html>
